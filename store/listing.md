@@ -38,9 +38,11 @@ Details:
 
 Forerunner 570 (42 mm and 47 mm).
 
-## What's new (1.1.0)
+## What's new (1.1.1)
 
-The four values under the clock are now colour-coded: green when fine, red when they need attention (heart rate above 100, Body Battery at 25 or less, steps short of your goal, battery under 20%).
+The colon between hours and minutes now blinks once a second while the watch is awake.
+
+1.1.0: the four values under the clock are colour-coded, green when fine and red when they need attention.
 
 ## Permissions shown to users
 

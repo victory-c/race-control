@@ -30,6 +30,7 @@ class RaceControlView extends WatchUi.WatchFace {
     private var mData as Telemetry;
     private var mReady as Boolean = false;
     private var mSleep as Boolean = false;
+    private var mColonOn as Boolean = true;
     private var mDirty as Boolean = true;
     private var mStamp as Number = -1;
     private var mHasDisplayMode as Boolean;
@@ -215,6 +216,7 @@ class RaceControlView extends WatchUi.WatchFace {
         }
 
         var clock = System.getClockTime();
+        mColonOn = (clock.sec % 2 == 0);    // awake only: lit on even seconds
         var stamp = clock.hour * 60 + clock.min;
         var minuteChanged = (stamp != mStamp);
         if (minuteChanged) {
@@ -373,7 +375,7 @@ class RaceControlView extends WatchUi.WatchFace {
         }
 
         // clock: each digit centred in a fixed cell so nothing shifts as digits change
-        drawClock(dc, mFClock, mClockX, mYClock, mFg, mAccent, mSq);
+        drawClock(dc, mFClock, mClockX, mYClock, mFg, mColonOn ? mAccent : Graphics.COLOR_BLACK, mSq);
 
         // four values, value over label
         drawColumn(dc, mColX[0], "HR", mHr, mHrCol);

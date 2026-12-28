@@ -5,7 +5,7 @@ everyday face built around one very large 24-hour clock. Native Monkey C, no web
 
 ![awake, 47 mm](docs/screens/v5/awake-47mm.png)
 
-On the Connect IQ Store: https://apps.garmin.com/apps/0409bca7-2328-45ac-9ed1-c5623bc407c1 (1.1.0 submitted 2026-12-28).
+On the Connect IQ Store: https://apps.garmin.com/apps/0409bca7-2328-45ac-9ed1-c5623bc407c1 (1.1.1 submitted 2026-12-28).
 
 ## What is on the face
 
@@ -13,7 +13,7 @@ On the Connect IQ Store: https://apps.garmin.com/apps/0409bca7-2328-45ac-9ed1-c5
 |---|---|
 | Date | `MON 23 NOV` |
 | Weather | Temperature, condition, wind speed, today's sunset time |
-| Clock | 24-hour `HH:MM`, as large as the round screen allows, centred |
+| Clock | 24-hour `HH:MM`, as large as the round screen allows, centred; the colon blinks once a second while awake (one second lit, one dark) |
 | Values | Each value is green when fine and red when not, in every theme: `HR` (red above 100), `BODY` (Body Battery, red at 25 or less), `STEPS` (red until the goal is reached, then green), `BATT` (red under 20%; `CHG` and green while charging). A missing reading stays neutral |
 | Second zone | A second time zone with its weekday: `HKG TUE 19:46`. Setting: on/off, label (4 characters), UTC offset in minutes; default Hong Kong. No daylight saving. |
 

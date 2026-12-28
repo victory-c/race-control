@@ -17,7 +17,7 @@ import Toybox.WatchUi;
 // screen, about 1.7 mm cap height on the watch).
 //
 // Everything is laid out in a 454-px design space and scaled by px(), so the
-// 390-px model uses the same code with its own smaller bitmap fonts.
+// other screen sizes (360 to 466 px) use the same code with their own bitmap fonts.
 //
 // Always-on (low power): thin HH:MM in the same place, plus the date.
 class RaceControlView extends WatchUi.WatchFace {
@@ -73,6 +73,7 @@ class RaceControlView extends WatchUi.WatchFace {
     private var mColGap as Number = 0;      // space between the four columns
     private var mRowMax as Number = 0;      // widest the row may get
     private var mLineMax as Number = 0;     // widest the weather line may get
+    private var mZoneMax as Number = 0;     // widest the second-zone line may get
     private var mColX as Array<Number> = [0, 0, 0, 0];  // column centres
     private var mSunW as Number = 0;        // sunset icon width
     private var mGap as Number = 0;
@@ -171,6 +172,7 @@ class RaceControlView extends WatchUi.WatchFace {
         mColGap = px(14);
         mRowMax = px(332);
         mLineMax = px(366);
+        mZoneMax = px(236);
         mSunW = px(24);
 
         mReady = true;
@@ -233,8 +235,14 @@ class RaceControlView extends WatchUi.WatchFace {
             var z = Gregorian.utcInfo(new Time.Moment(now.value() + mZoneOffsetSec), Time.FORMAT_SHORT);
             mZoneLabel = mZoneName + " " + Fmt.dow(z.day_of_week as Number) + " ";
             mZoneTime = Fmt.hm(z.hour, z.min);
+            var zoneTimeW = dc.getTextWidthInPixels(mZoneTime, mFLab);
             mZoneLabelW = dc.getTextWidthInPixels(mZoneLabel, mFLab);
-            mZoneX = mCx - (mZoneLabelW + dc.getTextWidthInPixels(mZoneTime, mFLab)) / 2;
+            if (mZoneLabelW + zoneTimeW > mZoneMax) {
+                // A wide label would run off the round edge: drop the weekday.
+                mZoneLabel = mZoneName + " ";
+                mZoneLabelW = dc.getTextWidthInPixels(mZoneLabel, mFLab);
+            }
+            mZoneX = mCx - (mZoneLabelW + zoneTimeW) / 2;
         }
 
         if (low) {

@@ -1,0 +1,14 @@
+info face="thin.png" size=177 bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=1,1
+common lineHeight=279 base=201 scaleW=955 scaleH=128 pages=1 packed=0
+page id=0 file="thin.png"
+chars count=10
+char id=48 x=0 y=0 width=105 height=127 xoffset=-1 yoffset=76 xadvance=103 page=0 chnl=15
+char id=49 x=106 y=0 width=59 height=124 xoffset=-1 yoffset=78 xadvance=57 page=0 chnl=15
+char id=50 x=166 y=0 width=94 height=125 xoffset=-1 yoffset=77 xadvance=92 page=0 chnl=15
+char id=51 x=261 y=0 width=92 height=126 xoffset=-1 yoffset=77 xadvance=90 page=0 chnl=15
+char id=52 x=354 y=0 width=101 height=124 xoffset=-1 yoffset=78 xadvance=99 page=0 chnl=15
+char id=53 x=456 y=0 width=96 height=125 xoffset=-1 yoffset=78 xadvance=94 page=0 chnl=15
+char id=54 x=553 y=0 width=102 height=126 xoffset=-1 yoffset=77 xadvance=100 page=0 chnl=15
+char id=55 x=656 y=0 width=88 height=124 xoffset=-1 yoffset=78 xadvance=86 page=0 chnl=15
+char id=56 x=745 y=0 width=106 height=127 xoffset=-1 yoffset=76 xadvance=104 page=0 chnl=15
+char id=57 x=852 y=0 width=102 height=126 xoffset=-1 yoffset=77 xadvance=100 page=0 chnl=15

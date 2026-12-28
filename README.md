@@ -1,11 +1,12 @@
 # RACE CONTROL
 
-A Connect IQ watch face for the Garmin Forerunner 570 (42 mm and 47 mm): an
+A Connect IQ watch face for Garmin watches with a round AMOLED screen (50 models, 360 to 466 px,
+listed in `manifest.xml`; built for and worn on the Forerunner 570 47 mm): an
 everyday face built around one very large 24-hour clock. Native Monkey C, no web views.
 
 ![awake, 47 mm](docs/screens/v5/awake-47mm.png)
 
-On the Connect IQ Store: https://apps.garmin.com/apps/0409bca7-2328-45ac-9ed1-c5623bc407c1 (1.1.1 submitted 2026-12-28).
+On the Connect IQ Store: https://apps.garmin.com/apps/0409bca7-2328-45ac-9ed1-c5623bc407c1 (1.2.0 submitted 2026-12-28).
 
 ## What is on the face
 
@@ -30,7 +31,7 @@ minute. Worst case about 6% luminance, computed from the font bitmaps (limit 10%
 
 ## Build
 
-Needs the Connect IQ SDK (built with 9.3.0), the FR570 device files, and a developer key.
+Needs the Connect IQ SDK (built with 9.3.0), the device files for the models you build, and a developer key.
 
 ```bash
 export CIQ_SDK="$HOME/Library/Application Support/Garmin/ConnectIQ/Sdks/<sdk-dir>"
@@ -40,7 +41,7 @@ export CIQ_KEY=~/connectiq-sdk/developer_key.der
 ./build.sh run          # build and load into the running simulator
 ./build.sh test         # unit tests in the simulator
 ./build.sh release      # optimised .prg to sideload
-./build.sh package      # store-ready .iq for both sizes
+./build.sh package      # store-ready .iq for every model in manifest.xml
 ```
 
 Start the simulator first (`open "$CIQ_SDK/bin/ConnectIQ.app"`). To see the
@@ -49,7 +50,7 @@ always-on frame: Settings > Display Mode > Always-On.
 ## Layout
 
 ```
-manifest.xml            products, permissions (ComplicationSubscriber, SensorHistory)
+manifest.xml            products, permissions (ComplicationSubscriber, Positioning, SensorHistory)
 source/
   RaceControlApp.mc     app entry, settings hooks
   RaceControlView.mc    layout cache, awake frame, always-on frame
@@ -79,7 +80,10 @@ docs/DEVICE-NOTES.md    device-specific API limits and how each is handled
 
 ## Status
 
-9 unit tests pass in the simulator on both FR570 sizes. The four-column layout
+9 unit tests pass in the simulator. Every model in `manifest.xml` was loaded in
+the simulator once (2026-12-28) and its awake screen checked; only the
+Forerunner 570 47 mm has been worn. The always-on frame was measured on the
+Venu 2 (2.7% luminance, limit 10%). The four-column layout
 with heart rate and sunset has been worn on a 47 mm watch. The store build
 (second zone as a setting, sunset from the forecast's location instead of a
 fixed place) has only been run in the simulator. [docs/DEVICE-NOTES.md](docs/DEVICE-NOTES.md)

@@ -36,15 +36,17 @@ Details:
 - Weather and sunset need a forecast synced from your phone. Sunset uses the
   forecast's location.
 
-Forerunner 570 (42 mm and 47 mm).
+For 50 Garmin watches with a round AMOLED screen (see Compatible Devices).
 
-## What's new (1.1.1)
+## What's new (1.2.0)
 
-The colon between hours and minutes now blinks once a second while the watch is awake.
-
-1.1.0: the four values under the clock are colour-coded, green when fine and red when they need attention.
+- Now runs on 50 Garmin watches with a round AMOLED screen (was Forerunner 570 only).
+- Sunset time now shows: the face reads the forecast's location, which needs the new Location permission. GPS is never switched on.
+- A wide second-time-zone label no longer runs off the edge of the screen.
 
 ## Permissions shown to users
 
 - Complication Subscriber: Body Battery updates.
 - Sensor History: Body Battery fallback when the complication has no value.
+- Positioning: the forecast's location, used only to work out the sunset time.
+  GPS is never switched on.

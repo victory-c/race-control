@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Regenerate the bitmap fonts for both screen sizes from the OFL sources in fonts-src/.
+# Regenerate the bitmap fonts for every screen size from the OFL sources in fonts-src/.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 BOLD=fonts-src/SairaSemiCondensed-SemiBold.ttf
@@ -18,5 +18,9 @@ gen() { # dir clock val lab
 </fonts>
 XML
 }
+# sizes scale with the screen width from the 454-px design
+gen 466x466 177 45 31
 gen 454x454 172 44 30
+gen 416x416 158 40 28
 gen 390x390 148 38 26
+gen 360x360 136 35 24

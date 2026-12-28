@@ -3,9 +3,9 @@
 A Connect IQ watch face for the Garmin Forerunner 570 (42 mm and 47 mm): an
 everyday face built around one very large 24-hour clock. Native Monkey C, no web views.
 
-![awake, 47 mm](docs/screens/v4/awake-47mm.png)
+![awake, 47 mm](docs/screens/v5/awake-47mm.png)
 
-On the Connect IQ Store: https://apps.garmin.com/apps/0409bca7-2328-45ac-9ed1-c5623bc407c1 (1.0.0 submitted 2026-11-24, in review).
+On the Connect IQ Store: https://apps.garmin.com/apps/0409bca7-2328-45ac-9ed1-c5623bc407c1 (1.1.0 submitted 2026-12-28).
 
 ## What is on the face
 
@@ -14,7 +14,7 @@ On the Connect IQ Store: https://apps.garmin.com/apps/0409bca7-2328-45ac-9ed1-c5
 | Date | `MON 23 NOV` |
 | Weather | Temperature, condition, wind speed, today's sunset time |
 | Clock | 24-hour `HH:MM`, as large as the round screen allows, centred |
-| Values | `HR` (current heart rate, plain number), `BODY` (Body Battery, accent at 20 or less), `STEPS` (accent when the goal is reached), `BATT` (accent at 15% or less; `CHG` while charging) |
+| Values | Each value is green when fine and red when not, in every theme: `HR` (red above 100), `BODY` (Body Battery, red at 25 or less), `STEPS` (red until the goal is reached, then green), `BATT` (red under 20%; `CHG` and green while charging). A missing reading stays neutral |
 | Second zone | A second time zone with its weekday: `HKG TUE 19:46`. Setting: on/off, label (4 characters), UTC offset in minutes; default Hong Kong. No daylight saving. |
 
 No text is smaller than 30 px on the 454-px screen. Anything the watch cannot
@@ -79,7 +79,7 @@ docs/DEVICE-NOTES.md    device-specific API limits and how each is handled
 
 ## Status
 
-8 unit tests pass in the simulator on both FR570 sizes. The four-column layout
+9 unit tests pass in the simulator on both FR570 sizes. The four-column layout
 with heart rate and sunset has been worn on a 47 mm watch. The store build
 (second zone as a setting, sunset from the forecast's location instead of a
 fixed place) has only been run in the simulator. [docs/DEVICE-NOTES.md](docs/DEVICE-NOTES.md)

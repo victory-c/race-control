@@ -94,3 +94,21 @@ function testZone2(logger as Logger) as Boolean {
         && Zone2.cleanOffset(null) == 480
         && Zone2.cleanOffset("0") == 480;
 }
+
+(:test)
+function testStatus(logger as Logger) as Boolean {
+    return Status.heart(null) == Status.NONE
+        && Status.heart(100) == Status.GOOD
+        && Status.heart(101) == Status.BAD
+        && Status.body(null) == Status.NONE
+        && Status.body(25) == Status.BAD
+        && Status.body(26) == Status.GOOD
+        && Status.steps(null, 8000) == Status.NONE
+        && Status.steps(500, null) == Status.NONE
+        && Status.steps(500, 0) == Status.NONE
+        && Status.steps(7999, 8000) == Status.BAD
+        && Status.steps(8000, 8000) == Status.GOOD
+        && Status.battery(19, false) == Status.BAD
+        && Status.battery(19, true) == Status.GOOD
+        && Status.battery(20, false) == Status.GOOD;
+}

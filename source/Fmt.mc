@@ -52,3 +52,40 @@ module Fmt {
         return (v / 1000).toString() + "," + (v % 1000).format("%03d");
     }
 }
+
+// Good / bad state of the four values under the clock. Pure, so it is tested.
+module Status {
+    const NONE = 0;     // no reading: drawn in the neutral colour
+    const GOOD = 1;
+    const BAD = 2;
+
+    const HEART_HIGH = 100;     // above this the heart rate is flagged
+    const BODY_LOW = 25;        // Garmin's own "low" band is 25 and under
+    const BATTERY_LOW = 20;     // below this, time to charge
+
+    function heart(hr as Number?) as Number {
+        if (hr == null) {
+            return NONE;
+        }
+        return (hr > HEART_HIGH) ? BAD : GOOD;
+    }
+
+    function body(bb as Number?) as Number {
+        if (bb == null) {
+            return NONE;
+        }
+        return (bb <= BODY_LOW) ? BAD : GOOD;
+    }
+
+    // No goal set means there is nothing to be behind on.
+    function steps(count as Number?, goal as Number?) as Number {
+        if (count == null || goal == null || goal <= 0) {
+            return NONE;
+        }
+        return (count >= goal) ? GOOD : BAD;
+    }
+
+    function battery(percent as Number, charging as Boolean) as Number {
+        return (percent < BATTERY_LOW && !charging) ? BAD : GOOD;
+    }
+}

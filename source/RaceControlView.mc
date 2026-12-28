@@ -23,8 +23,9 @@ import Toybox.WatchUi;
 class RaceControlView extends WatchUi.WatchFace {
 
     private const DESIGN = 454;
-    private const BODY_ALERT = 20;
-    private const BATTERY_ALERT = 15;
+    // Status colours for the four values: the same in every theme.
+    private const GOOD = 0x30D158;
+    private const BAD = 0xFF453A;
 
     private var mData as Telemetry;
     private var mReady as Boolean = false;
@@ -87,12 +88,13 @@ class RaceControlView extends WatchUi.WatchFace {
     private var mZoneLabelW as Number = 0;
     private var mHr as String = "--";
     private var mBody as String = "--";
-    private var mBodyAlert as Boolean = false;
+    private var mBodyCol as Number = 0xF2EFE8;
     private var mSteps as String = "--";
-    private var mStepsDone as Boolean = false;
+    private var mStepsCol as Number = 0xF2EFE8;
     private var mBat as String = "--";
     private var mBatLabel as String = "BATT";
-    private var mBatAlert as Boolean = false;
+    private var mBatCol as Number = 0xF2EFE8;
+    private var mHrCol as Number = 0xF2EFE8;
     private var mTemp as String = "--°";
     private var mWeather as String = "";    // condition and wind, after the temperature
     private var mWeatherX as Number = 0;    // left edge of the weather line
@@ -247,6 +249,7 @@ class RaceControlView extends WatchUi.WatchFace {
             layoutRow(dc);
         } else if (mData.refreshHeart()) {
             mHr = Fmt.number(mData.heartRate);
+            mHrCol = statusColor(Status.heart(mData.heartRate));
             layoutRow(dc);
         }
         drawFull(dc);
@@ -259,13 +262,12 @@ class RaceControlView extends WatchUi.WatchFace {
         refreshBody();
 
         mHr = Fmt.number(t.heartRate);
-        var steps = t.steps;
-        var goal = t.stepGoal;
-        mStepsDone = (steps != null && goal != null && goal > 0 && steps >= goal);
+        mHrCol = statusColor(Status.heart(t.heartRate));
+        mStepsCol = statusColor(Status.steps(t.steps, t.stepGoal));
 
         mBat = t.battery.toString() + "%";
         mBatLabel = t.charging ? "CHG" : "BATT";
-        mBatAlert = (t.battery <= BATTERY_ALERT) && !t.charging;
+        mBatCol = statusColor(Status.battery(t.battery, t.charging));
 
         var temp = t.temperature;
         mTemp = (temp != null) ? temp.toString() + "°" : "--°";
@@ -337,7 +339,15 @@ class RaceControlView extends WatchUi.WatchFace {
     private function refreshBody() as Void {
         var bb = mData.bodyBattery;
         mBody = Fmt.number(bb);
-        mBodyAlert = (bb != null && bb <= BODY_ALERT);
+        mBodyCol = statusColor(Status.body(bb));
+    }
+
+    // Status.GOOD / BAD / NONE to a colour; NONE (no reading) stays neutral.
+    private function statusColor(level as Number) as Number {
+        if (level == Status.GOOD) {
+            return GOOD;
+        }
+        return (level == Status.BAD) ? BAD : mFg;
     }
 
     // ---- awake -----------------------------------------------------------
@@ -366,10 +376,10 @@ class RaceControlView extends WatchUi.WatchFace {
         drawClock(dc, mFClock, mClockX, mYClock, mFg, mAccent, mSq);
 
         // four values, value over label
-        drawColumn(dc, mColX[0], "HR", mHr, mFg);
-        drawColumn(dc, mColX[1], "BODY", mBody, mBodyAlert ? mAccent : mFg);
-        drawColumn(dc, mColX[2], "STEPS", mSteps, mStepsDone ? mAccent : mFg);
-        drawColumn(dc, mColX[3], mBatLabel, mBat, mBatAlert ? mAccent : mFg);
+        drawColumn(dc, mColX[0], "HR", mHr, mHrCol);
+        drawColumn(dc, mColX[1], "BODY", mBody, mBodyCol);
+        drawColumn(dc, mColX[2], "STEPS", mSteps, mStepsCol);
+        drawColumn(dc, mColX[3], mBatLabel, mBat, mBatCol);
 
         // second time zone
         if (!mZoneShow) {
